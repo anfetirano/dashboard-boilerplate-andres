@@ -26,6 +26,10 @@
   |-- ui-elements
     |-- alerts
     |-- buttons
+  |-- welcome
+    |-- layout.tsx
+    |-- page.tsx
+    |-- template.tsx
 |-- assets
   |-- icons.tsx
   |-- logos
