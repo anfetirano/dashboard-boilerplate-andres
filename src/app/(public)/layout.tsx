@@ -3,16 +3,17 @@ import "@/css/style.css";
 
 import { Providers } from "@/app/(private)/providers";
 import type { Metadata } from "next";
+import { ThemeToggleSwitch } from "@/components/Layouts/header/theme-toggle";
 
 export const metadata: Metadata = {
   title: {
     template: "%s | OÍDO",
-    default: "OÍDO - Accede al sistema",
+    default: "OÍDO - Plataforma Personal",
   },
-  description: "Inicia sesión en tu cuenta de OÍDO.",
+  description: "Bienvenido a OÍDO, tu herramienta personal para la hostelería.",
 };
 
-export default function AuthLayout({
+export default function PublicLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -21,7 +22,6 @@ export default function AuthLayout({
     <html lang="es" suppressHydrationWarning>
       <body className="bg-white text-gray-900 dark:bg-gray-900 dark:text-white">
         <Providers>
-          {/* Quitamos el centrado vertical para no aplastar el SignIn */}
           {children}
         </Providers>
       </body>
