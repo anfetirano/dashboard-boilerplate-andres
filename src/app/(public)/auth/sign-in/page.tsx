@@ -23,9 +23,15 @@ export default function SignIn() {
           {/* Toggle de tema */}
           <ThemeToggleSwitch />
 
-          {/* Breadcrumb manual */}
+          {/* Breadcrumb con Link a Dashboard */}
           <div className="text-sm text-gray-400 dark:text-gray-400">
-            Dashboard / <span className="text-primary">Sign In</span>
+            <Link
+              href="/dashboard"
+              className="hover:text-primary underline transition-all duration-150"
+            >
+              Dashboard
+            </Link>{" "}
+            / <span className="text-primary">Sign In</span>
           </div>
         </div>
       </div>
