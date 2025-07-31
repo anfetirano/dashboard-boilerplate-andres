@@ -2,6 +2,8 @@
 import "@/css/satoshi.css";
 import "@/css/style.css";
 
+import PublicLayoutClient from "@/components/Layouts/PublicLayoutClient";
+
 export const metadata = {
   title: "OÍDO App",
   description: "Organiza tu jornada en cocina",
@@ -14,8 +16,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" suppressHydrationWarning>
-      <body className="bg-white text-gray-900 dark:bg-gray-900 dark:text-white">
-        {children}
+      <body>
+        <PublicLayoutClient>{children}</PublicLayoutClient>
       </body>
     </html>
   );
