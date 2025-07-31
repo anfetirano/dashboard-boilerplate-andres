@@ -1,3 +1,5 @@
+// src/components/Layouts/DashboardLayoutClient.tsx
+
 "use client";
 
 import "flatpickr/dist/flatpickr.min.css";
@@ -8,7 +10,7 @@ import { Header } from "@/components/Layouts/header";
 import NextTopLoader from "nextjs-toploader";
 import { Providers } from "@/app/dashboard/providers";
 
-export default function DashboardLayoutClient({
+export function DashboardLayoutClient({
   children,
 }: {
   children: React.ReactNode;

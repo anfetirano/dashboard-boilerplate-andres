@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import DashboardLayoutClient from "@/components/Layouts/DashboardLayoutClient";
+import { DashboardLayoutClient } from "@/components/Layouts/DashboardLayoutClient";
 
 export const metadata: Metadata = {
   title: {

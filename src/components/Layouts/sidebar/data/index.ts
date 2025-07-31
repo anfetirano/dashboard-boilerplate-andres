@@ -1,5 +1,7 @@
 import * as Icons from "../icons";
 
+const base = "/dashboard"; // ✅ base path
+
 export const NAV_DATA = [
   {
     label: "MAIN MENU",
@@ -10,19 +12,19 @@ export const NAV_DATA = [
         items: [
           {
             title: "eCommerce",
-            url: "/",
+            url: `${base}`, // ✅ /dashboard
           },
         ],
       },
       {
         title: "Calendar",
-        url: "/calendar",
+        url: `${base}/calendar`, // ✅ /dashboard/calendar
         icon: Icons.Calendar,
         items: [],
       },
       {
         title: "Profile",
-        url: "/profile",
+        url: `${base}/profile`, // ✅ /dashboard/profile
         icon: Icons.User,
         items: [],
       },
@@ -32,22 +34,22 @@ export const NAV_DATA = [
         items: [
           {
             title: "Form Elements",
-            url: "/forms/form-elements",
+            url: `${base}/forms/form-elements`,
           },
           {
             title: "Form Layout",
-            url: "/forms/form-layout",
+            url: `${base}/forms/form-layout`,
           },
         ],
       },
       {
         title: "Tables",
-        url: "/tables",
+        url: `${base}/tables`,
         icon: Icons.Table,
         items: [
           {
             title: "Tables",
-            url: "/tables",
+            url: `${base}/tables`,
           },
         ],
       },
@@ -57,7 +59,7 @@ export const NAV_DATA = [
         items: [
           {
             title: "Settings",
-            url: "/pages/settings",
+            url: `${base}/pages/settings`,
           },
         ],
       },
@@ -72,7 +74,7 @@ export const NAV_DATA = [
         items: [
           {
             title: "Basic Chart",
-            url: "/charts/basic-chart",
+            url: `${base}/charts/basic-chart`,
           },
         ],
       },
@@ -82,11 +84,11 @@ export const NAV_DATA = [
         items: [
           {
             title: "Alerts",
-            url: "/ui-elements/alerts",
+            url: `${base}/ui-elements/alerts`,
           },
           {
             title: "Buttons",
-            url: "/ui-elements/buttons",
+            url: `${base}/ui-elements/buttons`,
           },
         ],
       },
@@ -96,7 +98,7 @@ export const NAV_DATA = [
         items: [
           {
             title: "Sign In",
-            url: "/auth/sign-in",
+            url: "/auth/sign-in", // ✅ Este sí se queda fuera del dashboard
           },
         ],
       },
