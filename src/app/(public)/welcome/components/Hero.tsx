@@ -9,16 +9,6 @@ export default function Hero() {
     <section className="bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="pt-32 pb-16 md:pt-40 md:pb-20 text-center flex flex-col items-center">
-          {/* Logo */}
-          <div className="mb-6">
-            <Image
-              src="/assets/logos/main.svg"
-              alt="Logo OÍDO"
-              width={100}
-              height={100}
-              className="mx-auto"
-            />
-          </div>
 
           {/* Título */}
           <h1 className="text-4xl md:text-5xl font-extrabold mb-10">

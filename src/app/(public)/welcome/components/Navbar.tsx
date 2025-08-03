@@ -2,13 +2,15 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { ThemeToggleSwitch } from "@/components/Layouts/header/theme-toggle";
 
 export default function Navbar() {
   return (
     <header className="z-30 mt-2 w-full md:mt-5">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="relative flex h-14 items-center justify-between gap-3 rounded-2xl bg-gray-900/90 px-3 before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:border before:border-transparent before:[background:linear-gradient(to_right,var(--color-gray-800),var(--color-gray-700),var(--color-gray-800))_border-box] before:[mask-composite:exclude_!important] before:[mask:linear-gradient(white_0_0)_padding-box,_linear-gradient(white_0_0)] after:absolute after:inset-0 after:-z-10 after:backdrop-blur-xs">
-          {/* Logo de OÍDO */}
+        <div className="relative flex h-14 items-center justify-between gap-3 rounded-2xl bg-white dark:bg-gray-900 px-3 before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:border before:border-transparent before:[background:linear-gradient(to_right,var(--color-gray-800),var(--color-gray-700),var(--color-gray-800))_border-box] before:[mask-composite:exclude_!important] before:[mask:linear-gradient(white_0_0)_padding-box,_linear-gradient(white_0_0)] after:absolute after:inset-0 after:-z-10 after:backdrop-blur-xs">
+          
+          {/* Logo */}
           <div className="flex flex-1 items-center">
             <Link href="/">
               <Image
@@ -21,25 +23,29 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Enlaces de navegación */}
-          <ul className="flex flex-1 items-center justify-end gap-3">
-            <li>
-              <Link
-                href="/auth/sign-in"
-                className="btn-sm relative bg-linear-to-b from-gray-800 to-gray-800/60 bg-[length:100%_100%] bg-[bottom] py-[5px] text-gray-300 before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:border before:border-transparent before:[background:linear-gradient(to_right,var(--color-gray-800),var(--color-gray-700),var(--color-gray-800))_border-box] before:[mask-composite:exclude_!important] before:[mask:linear-gradient(white_0_0)_padding-box,_linear-gradient(white_0_0)] hover:bg-[length:100%_150%]"
-              >
-                Acceder
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/auth/sign-in"
-                className="btn-sm bg-linear-to-t from-indigo-600 to-indigo-500 bg-[length:100%_100%] bg-[bottom] py-[5px] text-white shadow-[inset_0px_1px_0px_0px_--theme(--color-white/.16)] hover:bg-[length:100%_150%]"
-              >
-                Registrarse
-              </Link>
-            </li>
-          </ul>
+          {/* Botones + toggle */}
+          <div className="flex items-center gap-3">
+            {/* Botón Sign In */}
+            <Link
+              href="/welcome/sign-in"
+              className="btn-sm relative bg-transparent border border-gray-700 dark:border-gray-500 text-gray-700 dark:text-gray-300 px-4 py-1.5 rounded-md transition hover:bg-gray-100 dark:hover:bg-gray-800/60"
+            >
+              Acceder
+            </Link>
+
+            {/* Botón Register */}
+            <Link
+              href="/welcome/sign-in"
+              className="btn-sm px-4 py-1.5 rounded-md text-white bg-gradient-to-tr from-indigo-600 to-indigo-500 shadow hover:opacity-90 transition"
+            >
+              Registrarse
+            </Link>
+
+            {/* Toggle de tema */}
+            <div className="ml-1 hidden sm:block">
+              <ThemeToggleSwitch />
+            </div>
+          </div>
         </div>
       </div>
     </header>
