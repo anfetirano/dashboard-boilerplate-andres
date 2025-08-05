@@ -27,7 +27,7 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             {/* Botón Sign In */}
             <Link
-              href="/welcome/sign-in"
+              href="/welcome/auth/sign-in"
               className="btn-sm relative bg-transparent border border-gray-700 dark:border-gray-500 text-gray-700 dark:text-gray-300 px-4 py-1.5 rounded-md transition hover:bg-gray-100 dark:hover:bg-gray-800/60"
             >
               Acceder
@@ -35,7 +35,7 @@ export default function Navbar() {
 
             {/* Botón Register */}
             <Link
-              href="/welcome/sign-in"
+              href="/welcome/auth/sign-up"
               className="btn-sm px-4 py-1.5 rounded-md text-white bg-gradient-to-tr from-indigo-600 to-indigo-500 shadow hover:opacity-90 transition"
             >
               Registrarse

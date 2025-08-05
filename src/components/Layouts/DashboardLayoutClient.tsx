@@ -1,9 +1,11 @@
-// src/components/Layouts/DashboardLayoutClient.tsx
-
 "use client";
 
 import "flatpickr/dist/flatpickr.min.css";
 import "jsvectormap/dist/jsvectormap.css";
+
+import { useUser } from "@clerk/nextjs";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 import { Sidebar } from "@/components/Layouts/sidebar";
 import { Header } from "@/components/Layouts/header";
@@ -15,6 +17,21 @@ export function DashboardLayoutClient({
 }: {
   children: React.ReactNode;
 }) {
+  const { isLoaded, isSignedIn } = useUser();
+  const router = useRouter();
+
+  // Redirección si el usuario no está autenticado
+  useEffect(() => {
+    if (isLoaded && !isSignedIn) {
+      router.push("/welcome/auth/sign-in");
+    }
+  }, [isLoaded, isSignedIn, router]);
+
+  // Mientras carga el estado del usuario, no renderiza nada
+  if (!isLoaded || !isSignedIn) {
+    return null; // Puedes poner un spinner si quieres
+  }
+
   return (
     <Providers>
       <NextTopLoader color="#5750F1" showSpinner={false} />

@@ -1,4 +1,5 @@
 // src/app/layout.tsx
+import { ClerkProvider } from "@clerk/nextjs";
 import "@/css/satoshi.css";
 import "@/css/style.css";
 
@@ -15,10 +16,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" suppressHydrationWarning>
-      <body>
-        <PublicLayoutClient>{children}</PublicLayoutClient>
-      </body>
-    </html>
+    <ClerkProvider>
+      <html lang="es" suppressHydrationWarning>
+        <body>
+          <PublicLayoutClient>{children}</PublicLayoutClient>
+        </body>
+      </html>
+    </ClerkProvider>
   );
 }
