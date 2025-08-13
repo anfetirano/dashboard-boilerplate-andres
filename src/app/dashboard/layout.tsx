@@ -1,18 +1,16 @@
-// src/app/dashboard/layout.tsx
-import { auth } from "@clerk/nextjs/server"; // <-- CAMBIO AQUÍ
+import { auth } from "@clerk/nextjs/server";
 import type { Metadata } from "next";
-import { DashboardLayoutClient } from "@/components/Layouts/DashboardLayoutClient";
 
 export const metadata: Metadata = {
-  title: {
-    template: "%s | OÍDO",
-    default: "Dashboard | OÍDO",
-  },
-  description: "Dashboard privado de la plataforma OÍDO para trabajadores de hostelería.",
+  title: { template: "%s | OÍDO", default: "Dashboard | OÍDO" },
+  description: "Área privada del Dashboard OÍDO.",
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-  auth(); // protección por servidor
-
-  return <DashboardLayoutClient>{children}</DashboardLayoutClient>;
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  auth(); // Protege el dashboard
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      {children}
+    </div>
+  );
 }
