@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+
 import ModalVideo from "./ModalVideo";
 
 export default function Hero() {
