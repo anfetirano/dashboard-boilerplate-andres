@@ -1,15 +1,13 @@
 // src/app/page.tsx
-'use client'
+import { auth } from "@clerk/nextjs/server"
+import { redirect } from "next/navigation"
 
-import { useEffect } from 'react'
-import { useRouter } from 'next/navigation'
+export default async function Home() {
+  const { userId } = await auth()
 
-export default function Home() {
-  const router = useRouter()
+  if (userId) {
+    redirect("/dashboard")
+  }
 
-  useEffect(() => {
-    router.replace('/welcome')
-  }, [router])
-
-  return null
+  redirect("/welcome")
 }
