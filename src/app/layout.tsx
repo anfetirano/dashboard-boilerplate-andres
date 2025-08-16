@@ -6,6 +6,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { ActiveThemeProvider } from "@/components/active-theme";
+import ConvexClientProvider from "@/app/ConvexClientProvider";
 
 export const metadata: Metadata = {
   title: "OÍDO App",
@@ -17,26 +18,27 @@ type RootLayoutProps = {
 };
 
 export default async function RootLayout({ children }: RootLayoutProps) {
-  // Si aún no quieres tema por cookie, puedes dejar esto tal cual:
   const cookieStore = await cookies();
   const activeThemeValue = cookieStore.get("active_theme")?.value;
 
   return (
-    <ClerkProvider>
-      <html lang="es" suppressHydrationWarning>
-        <body className="bg-background font-sans antialiased">
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <ActiveThemeProvider initialTheme={activeThemeValue}>
-              {children}
-            </ActiveThemeProvider>
-          </ThemeProvider>
-        </body>
-      </html>
+    <ClerkProvider publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY!}>
+      <ConvexClientProvider>
+        <html lang="es" suppressHydrationWarning>
+          <body className="bg-background font-sans antialiased">
+            <ThemeProvider
+              attribute="class"
+              defaultTheme="system"
+              enableSystem
+              disableTransitionOnChange
+            >
+              <ActiveThemeProvider initialTheme={activeThemeValue}>
+                {children}
+              </ActiveThemeProvider>
+            </ThemeProvider>
+          </body>
+        </html>
+      </ConvexClientProvider>
     </ClerkProvider>
   );
 }
